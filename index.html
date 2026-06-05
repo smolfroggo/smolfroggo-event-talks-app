@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event Schedule (gemini generated)</title>
+    <style id="dynamic-styles">
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            flex-grow: 1;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .search-container label {
+            font-size: 1.1rem;
+            margin-right: 10px;
+            color: #555;
+        }
+
+        #category-search {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 80%;
+            max-width: 400px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        #category-search:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        #schedule-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .talk-card, .break-card {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+            border-left: 5px solid #3498db;
+        }
+
+        .talk-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .break-card {
+            background-color: #f1c40f;
+            border-left-color: #f39c12;
+            text-align: center;
+            font-weight: bold;
+            color: #8a6d0c;
+        }
+
+        .talk-time {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .talk-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .talk-speakers {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .talk-category {
+            display: inline-block;
+            background-color: #3498db;
+            color: #ffffff;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        .talk-description {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .talk-duration {
+            font-size: 0.9rem;
+            color: #777;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            #schedule-container {
+                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks Event Schedule</h1>
+    </header>
+    <main>
+        <div class="search-container">
+            <label for="category-search">Search by Category:</label>
+            <input type="text" id="category-search" placeholder="e.g., AI, Web Development">
+        </div>
+        <div id="schedule-container">
+            <!-- Schedule will be rendered here by JavaScript -->
+        </div>
+    </main>
+    <script id="dynamic-script">
+        const talksData = [
+            {
+                title: "The Future of AI in Web Development",
+                speakers: ["Dr. Ava Sterling"],
+                category: ["AI", "Web Development", "Frontend"],
+                duration: 60,
+                description: "Explore how artificial intelligence is reshaping web development, from automated code generation to intelligent user interfaces."
+            },
+            {
+                title: "Deep Dive into Quantum Computing",
+                speakers: ["Prof. Ben Carter", "Dr. Chloe Davis"],
+                category: ["Quantum Computing", "Physics"],
+                duration: 60,
+                description: "An introduction to the principles of quantum computing and its potential impact on complex problem-solving."
+            },
+            {
+                title: "Secure Microservices Architecture",
+                speakers: ["Mr. David Evans"],
+                category: ["Security", "Microservices", "Backend"],
+                duration: 60,
+                description: "Best practices for designing and implementing secure microservices architectures in enterprise applications."
+            },
+            {
+                title: "Ethical Considerations in Machine Learning",
+                speakers: ["Ms. Fiona Green"],
+                category: ["Ethics", "Machine Learning", "AI"],
+                duration: 60,
+                description: "Discussing the ethical challenges and societal implications of advanced machine learning systems."
+            },
+            {
+                title: "Optimizing Database Performance",
+                speakers: ["Dr. George Harris", "Ms. Ivy King"],
+                category: ["Databases", "Performance", "Backend"],
+                duration: 60,
+                description: "Techniques and strategies for optimizing SQL and NoSQL database performance for high-load applications."
+            },
+            {
+                title: "Modern JavaScript Frameworks Compared",
+                speakers: ["Mr. Liam Nelson"],
+                category: ["JavaScript", "Frontend", "Web Development"],
+                duration: 60,
+                description: "A comparative analysis of popular JavaScript frameworks like React, Vue, and Angular, highlighting their strengths and weaknesses."
+            }
+        ];
+
+        const eventStartTime = new Date();
+        eventStartTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function generateSchedule(filterCategory = '') {
+            const scheduleContainer = document.getElementById('schedule-container');
+            scheduleContainer.innerHTML = '';
+            let currentTime = new Date(eventStartTime);
+            let talkCounter = 0;
+
+            const filteredTalks = talksData.filter(talk =>
+                filterCategory === '' || talk.category.some(cat => talk.category.some(cat => cat.toLowerCase().includes(filterCategory.toLowerCase())))
+            );
+
+            // Calculate exact start and end times for each talk/break
+            const scheduleItems = [];
+            for (let i = 0; i < filteredTalks.length; i++) {
+                const talk = filteredTalks[i];
+                
+                const talkStart = new Date(currentTime);
+                const talkEnd = new Date(talkStart.getTime() + talk.duration * 60 * 1000); // Talk duration
+
+                scheduleItems.push({ type: 'talk', item: talk, startTime: talkStart, endTime: talkEnd });
+                currentTime = new Date(talkEnd);
+
+                if (talkCounter === 2) { // Lunch break after 3rd talk (0, 1, 2)
+                    const lunchStart = new Date(currentTime.getTime() + 10 * 60 * 1000); // 10 min transition
+                    const lunchEnd = new Date(lunchStart.getTime() + 60 * 60 * 1000); // 1 hour lunch
+                    scheduleItems.push({ type: 'break', name: 'Lunch Break', startTime: lunchStart, endTime: lunchEnd });
+                    currentTime = new Date(lunchEnd);
+                    talkCounter = -1; // Reset counter, will be incremented to 0 for next talk
+                } else if (i < filteredTalks.length - 1) { // 10 min transition between talks, not after last talk
+                    currentTime = new Date(currentTime.getTime() + 10 * 60 * 1000);
+                }
+                talkCounter++;
+            }
+
+            scheduleItems.forEach(item => {
+                if (item.type === 'talk') {
+                    const talk = item.item;
+                    const talkCard = document.createElement('div');
+                    talkCard.classList.add('talk-card');
+                    talkCard.innerHTML = `
+                        <span class="talk-time">${formatTime(item.startTime)} - ${formatTime(item.endTime)}</span>
+                        <h2 class="talk-title">${talk.title}</h2>
+                        <p class="talk-speakers">Speaker(s): ${talk.speakers.join(', ')}</p>
+                        <div>
+                            ${talk.category.map(cat => `<span class="talk-category">${cat}</span>`).join('')}
+                        </div>
+                        <p class="talk-description">${talk.description}</p>
+                        <p class="talk-duration">${talk.duration} minutes</p>
+                    `;
+                    scheduleContainer.appendChild(talkCard);
+                } else if (item.type === 'break') {
+                    const breakCard = document.createElement('div');
+                    breakCard.classList.add('break-card');
+                    breakCard.innerHTML = `
+                        <span class="talk-time">${formatTime(item.startTime)} - ${formatTime(item.endTime)}</span>
+                        <h3>${item.name}</h3>
+                        <p>${(item.endTime.getTime() - item.startTime.getTime()) / (60 * 1000)} minutes</p>
+                    `;
+                    scheduleContainer.appendChild(breakCard);
+                }
+            });
+
+            // If no talks are found after filtering
+            if (filteredTalks.length === 0) {
+                scheduleContainer.innerHTML = '<p>No talks found for this category.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            generateSchedule(); // Initial load
+
+            const categorySearchInput = document.getElementById('category-search');
+            categorySearchInput.addEventListener('input', (event) => {
+                generateSchedule(event.target.value);
+            });
+        });
+
+    </script>
+</body>
+</html>
