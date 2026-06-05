@@ -139,11 +139,110 @@
             margin-top: 10px;
         }
 
-        /* Responsive adjustments */
-        @media (min-width: 768px) {
-            #schedule-container {
-                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            }
+        /* Fox Mascot Styles */
+        #fox-mascot {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            z-index: 1000;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.1s ease-out;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .fox-head {
+            position: absolute;
+            top: 0;
+            left: 10px;
+            width: 40px;
+            height: 35px;
+            background-color: #e67e22;
+            border-radius: 50% 50% 40% 40%;
+            z-index: 2;
+        }
+
+        .fox-ear {
+            position: absolute;
+            top: -10px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 20px solid #e67e22;
+        }
+
+        .fox-ear.left { left: 0; transform: rotate(-15deg); }
+        .fox-ear.right { right: 0; transform: rotate(15deg); }
+
+        .fox-face {
+            position: absolute;
+            bottom: 0;
+            left: 5px;
+            width: 30px;
+            height: 20px;
+            background-color: #fff;
+            border-radius: 40% 40% 50% 50%;
+        }
+
+        .fox-eye {
+            position: absolute;
+            top: 5px;
+            width: 4px;
+            height: 4px;
+            background-color: #2c3e50;
+            border-radius: 50%;
+        }
+
+        .fox-eye.left { left: 6px; }
+        .fox-eye.right { right: 6px; }
+
+        .fox-nose {
+            position: absolute;
+            bottom: 2px;
+            left: 13px;
+            width: 4px;
+            height: 3px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+
+        .fox-body {
+            position: absolute;
+            top: 25px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            background-color: #e67e22;
+            border-radius: 50% 50% 30% 30%;
+            z-index: 1;
+        }
+
+        .fox-tail {
+            position: absolute;
+            top: 35px;
+            right: 0;
+            width: 25px;
+            height: 15px;
+            background-color: #e67e22;
+            border-radius: 0 50% 50% 0;
+            transform-origin: left center;
+            animation: wag 1s infinite ease-in-out;
+        }
+
+        .fox-tail::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            width: 10px;
+            height: 15px;
+            background-color: #fff;
+            border-radius: 0 50% 50% 0;
+        }
+
+        @keyframes wag {
+            0%, 100% { transform: rotate(10deg); }
+            50% { transform: rotate(30deg); }
         }
 
     </style>
@@ -157,8 +256,18 @@
             <label for="category-search">Search by Category:</label>
             <input type="text" id="category-search" placeholder="e.g., AI, Web Development">
         </div>
-        <div id="schedule-container">
-            <!-- Schedule will be rendered here by JavaScript -->
+        <div id="fox-mascot">
+            <div class="fox-head">
+                <div class="fox-ear left"></div>
+                <div class="fox-ear right"></div>
+                <div class="fox-face">
+                    <div class="fox-eye left"></div>
+                    <div class="fox-eye right"></div>
+                    <div class="fox-nose"></div>
+                </div>
+            </div>
+            <div class="fox-body"></div>
+            <div class="fox-tail"></div>
         </div>
     </main>
     <script id="dynamic-script">
@@ -221,7 +330,7 @@
             let talkCounter = 0;
 
             const filteredTalks = talksData.filter(talk =>
-                filterCategory === '' || talk.category.some(cat => talk.category.some(cat => cat.toLowerCase().includes(filterCategory.toLowerCase())))
+                filterCategory === '' || talk.category.some(cat => cat.toLowerCase().includes(filterCategory.toLowerCase()))
             );
 
             // Calculate exact start and end times for each talk/break
@@ -288,6 +397,67 @@
             categorySearchInput.addEventListener('input', (event) => {
                 generateSchedule(event.target.value);
             });
+
+            // Fox Mascot Logic
+            const fox = document.getElementById('fox-mascot');
+            let posX = Math.random() * (window.innerWidth - 60);
+            let posY = Math.random() * (window.innerHeight - 60);
+            let velX = (Math.random() - 0.5) * 4;
+            let velY = (Math.random() - 0.5) * 4;
+            const foxSize = 60;
+
+            function updateFox() {
+                posX += velX;
+                posY += velY;
+
+                // Bounce off walls
+                if (posX <= 0 || posX >= window.innerWidth - foxSize) {
+                    velX *= -1;
+                    posX = Math.max(0, Math.min(posX, window.innerWidth - foxSize));
+                }
+                if (posY <= 0 || posY >= window.innerHeight - foxSize) {
+                    velY *= -1;
+                    posY = Math.max(0, Math.min(posY, window.innerHeight - foxSize));
+                }
+
+                fox.style.left = `${posX}px`;
+                fox.style.top = `${posY}px`;
+
+                // Rotate fox based on velocity
+                const angle = Math.atan2(velY, velX) * (180 / Math.PI);
+                fox.style.transform = `rotate(${angle}deg)`;
+
+                requestAnimationFrame(updateFox);
+            }
+
+            // Mouse interaction: push fox away
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+                const foxCenterX = posX + foxSize / 2;
+                const foxCenterY = posY + foxSize / 2;
+
+                const dx = foxCenterX - mouseX;
+                const dy = foxCenterY - mouseY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                const avoidRadius = 150;
+                if (distance < avoidRadius) {
+                    const force = (avoidRadius - distance) / avoidRadius;
+                    velX += (dx / distance) * force * 2;
+                    velY += (dy / distance) * force * 2;
+
+                    // Limit speed
+                    const maxSpeed = 10;
+                    const speed = Math.sqrt(velX * velX + velY * velY);
+                    if (speed > maxSpeed) {
+                        velX = (velX / speed) * maxSpeed;
+                        velY = (velY / speed) * maxSpeed;
+                    }
+                }
+            });
+
+            updateFox();
         });
 
     </script>
